@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cbfcafbe-79e6-4a91-ad31-0de6d0196794",
+    "judul": "Rapat Bulanan",
+    "tanggal_waktu": "2026-12-15 09:00",
+    "lokasi": "Ruang Rapat A",
+    "penanggung_jawab": "Budi",
+    "catatan": "Bawa notulensi bulan lalu",
+    "status": "terjadwal"
+  },
+  {
+    "id": "e6262d5e-5718-43e4-baaf-a88a160d759a",
+    "judul": "Workshop Rust",
+    "tanggal_waktu": "2026-12-20 14:00",
+    "lokasi": "Aula Utama",
+    "penanggung_jawab": "Siti",
+    "catatan": "",
+    "status": "dibatalkan"
+  }
+]

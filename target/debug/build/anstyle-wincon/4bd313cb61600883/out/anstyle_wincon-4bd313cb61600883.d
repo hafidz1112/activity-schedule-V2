@@ -1,0 +1,10 @@
+C:\Users\fidha\OneDrive\Documents\project\Jadwal kegiatan\jadwal-kegiatan\target\debug\build\anstyle-wincon/4bd313cb61600883\out\anstyle_wincon-4bd313cb61600883.d: C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\lib.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\ansi.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\stream.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\windows.rs
+
+C:\Users\fidha\OneDrive\Documents\project\Jadwal kegiatan\jadwal-kegiatan\target\debug\build\anstyle-wincon/4bd313cb61600883\out\libanstyle_wincon-4bd313cb61600883.rlib: C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\lib.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\ansi.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\stream.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\windows.rs
+
+C:\Users\fidha\OneDrive\Documents\project\Jadwal kegiatan\jadwal-kegiatan\target\debug\build\anstyle-wincon/4bd313cb61600883\out\libanstyle_wincon-4bd313cb61600883.rmeta: C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\lib.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\ansi.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\stream.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\windows.rs
+
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\lib.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\ansi.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\stream.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-wincon-3.0.12\src\windows.rs:

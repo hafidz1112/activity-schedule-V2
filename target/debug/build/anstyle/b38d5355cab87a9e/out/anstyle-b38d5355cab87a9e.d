@@ -1,0 +1,10 @@
+C:\Users\fidha\OneDrive\Documents\project\Jadwal kegiatan\jadwal-kegiatan\target\debug\build\anstyle/b38d5355cab87a9e\out\anstyle-b38d5355cab87a9e.d: C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\lib.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\macros.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\color.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\effect.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\reset.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\style.rs
+
+C:\Users\fidha\OneDrive\Documents\project\Jadwal kegiatan\jadwal-kegiatan\target\debug\build\anstyle/b38d5355cab87a9e\out\libanstyle-b38d5355cab87a9e.rmeta: C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\lib.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\macros.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\color.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\effect.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\reset.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\style.rs
+
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\lib.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\macros.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\color.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\effect.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\reset.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-1.0.15\src\style.rs:

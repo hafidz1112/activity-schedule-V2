@@ -1,0 +1,11 @@
+C:\Users\fidha\OneDrive\Documents\project\Jadwal kegiatan\jadwal-kegiatan\target\debug\build\url/2a2cd9375c7d244c\out\url-2a2cd9375c7d244c.d: C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\lib.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\host.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\origin.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\parser.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\path_segments.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\slicing.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\quirks.rs
+
+C:\Users\fidha\OneDrive\Documents\project\Jadwal kegiatan\jadwal-kegiatan\target\debug\build\url/2a2cd9375c7d244c\out\liburl-2a2cd9375c7d244c.rmeta: C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\lib.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\host.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\origin.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\parser.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\path_segments.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\slicing.rs C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\quirks.rs
+
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\lib.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\host.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\origin.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\parser.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\path_segments.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\slicing.rs:
+C:\Users\fidha\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\quirks.rs:

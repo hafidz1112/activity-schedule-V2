@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadwal Kegiatan Organisasi</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --surface-hover: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --danger-soft: #fef2f2;
+    --danger-border: #fecaca;
+    --success: #059669;
+    --success-soft: #ecfdf5;
+    --success-border: #a7f3d0;
+    --badge-terjadwal-bg: #eff6ff;
+    --badge-terjadwal-fg: #1d4ed8;
+    --badge-terjadwal-dot: #3b82f6;
+    --badge-selesai-bg: #ecfdf5;
+    --badge-selesai-fg: #047857;
+    --badge-selesai-dot: #10b981;
+    --badge-dibatalkan-bg: #fef2f2;
+    --badge-dibatalkan-fg: #b91c1c;
+    --badge-dibatalkan-dot: #ef4444;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.16);
+    --backdrop: rgba(15, 23, 42, 0.45);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-subtle: #182234;
+    --surface-hover: #1e293b;
+    --border: #243045;
+    --border-strong: #334155;
+    --text: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-soft: rgba(59, 130, 246, 0.15);
+    --danger: #f87171;
+    --danger-hover: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.14);
+    --danger-border: rgba(248, 113, 113, 0.35);
+    --success: #34d399;
+    --success-soft: rgba(16, 185, 129, 0.14);
+    --success-border: rgba(52, 211, 153, 0.35);
+    --badge-terjadwal-bg: rgba(59, 130, 246, 0.16);
+    --badge-terjadwal-fg: #93c5fd;
+    --badge-terjadwal-dot: #60a5fa;
+    --badge-selesai-bg: rgba(16, 185, 129, 0.16);
+    --badge-selesai-fg: #6ee7b7;
+    --badge-selesai-dot: #34d399;
+    --badge-dibatalkan-bg: rgba(239, 68, 68, 0.16);
+    --badge-dibatalkan-fg: #fca5a5;
+    --badge-dibatalkan-dot: #f87171;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.55);
+    --backdrop: rgba(2, 6, 23, 0.72);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem 3.5rem;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .brand p {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    white-space: nowrap;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 0.35rem 0.6rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .btn-ghost:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  .btn-danger-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 0.35rem 0.6rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .btn-danger-ghost:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  .btn-danger:hover {
+    background: var(--danger-hover);
+  }
+
+  .btn-icon {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Alert & Toast */
+  #pesan-error {
+    display: none;
+    position: fixed;
+    top: 1.15rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    max-width: min(92vw, 560px);
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid var(--danger-border);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(8px);
+  }
+
+  #pesan-sukses {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 200;
+    background: var(--surface);
+    color: var(--success);
+    border: 1px solid var(--success-border);
+    border-radius: var(--radius-md);
+    padding: 0.7rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Summary Cards */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.1rem;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  }
+
+  .stat-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .stat-card.aktif {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-soft);
+  }
+
+  .stat-label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .stat-value {
+    margin-top: 0.35rem;
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .dot-all { background: #6366f1; }
+  .dot-terjadwal { background: var(--badge-terjadwal-dot); }
+  .dot-selesai { background: var(--badge-selesai-dot); }
+  .dot-dibatalkan { background: var(--badge-dibatalkan-dot); }
+
+  /* Main Panel */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1 1 240px;
+    max-width: 360px;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.875rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+
+  .filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    padding: 0.38rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .pill:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  .pill.aktif {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  thead th {
+    padding: 0.75rem 1.1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    background: var(--surface-subtle);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 0.9rem 1.1rem;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr.baris-data {
+    transition: background-color 0.12s ease;
+    cursor: pointer;
+  }
+
+  tbody tr.baris-data:hover {
+    background: var(--surface-hover);
+  }
+
+  .cell-judul {
+    font-weight: 600;
+    color: var(--text);
+    max-width: 280px;
+  }
+
+  .cell-catatan-preview {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 260px;
+  }
+
+  .cell-waktu {
+    white-space: nowrap;
+  }
+
+  .tgl-teks {
+    display: block;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .jam-chip {
+    display: inline-block;
+    margin-top: 0.18rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 0.05rem 0.4rem;
+    border-radius: 4px;
+  }
+
+  .cell-muted {
+    color: var(--text-muted);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+
+  .badge-terjadwal {
+    background: var(--badge-terjadwal-bg);
+    color: var(--badge-terjadwal-fg);
+  }
+
+  .badge-selesai {
+    background: var(--badge-selesai-bg);
+    color: var(--badge-selesai-fg);
+  }
+
+  .badge-dibatalkan {
+    background: var(--badge-dibatalkan-bg);
+    color: var(--badge-dibatalkan-fg);
+  }
+
+  .aksi-grup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    white-space: nowrap;
+  }
+
+  th.col-aksi, td.col-aksi {
+    text-align: right;
+  }
+
+  .kosong-box {
+    text-align: center;
+    padding: 3rem 1.25rem;
+    color: var(--text-secondary);
+  }
+
+  .kosong-box .kosong-judul {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0.5rem 0 0.25rem;
+  }
+
+  .kosong-box .kosong-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Modal Overlay */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--backdrop);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.15s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.18s ease;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.35rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-header h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .modal-sub {
+    display: block;
+    margin-top: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .modal-body {
+    padding: 1.25rem 1.35rem;
+  }
+
+  .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    padding: 0.95rem 1.35rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface-subtle);
+  }
+
+  /* Forms inside modal */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .field.span-2 {
+    grid-column: span 2;
+  }
+
+  .field label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .field label .req {
+    color: var(--danger);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 0.55rem 0.72rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.875rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 76px;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+
+  /* Detail list */
+  #detail-isi {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 0.65rem 1rem;
+    margin: 0;
+  }
+
+  #detail-isi dt {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  #detail-isi dd {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  .detail-id-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .mono-code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+  }
+
+  .footer-info {
+    margin-top: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 760px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .field.span-2 {
+      grid-column: span 1;
+    }
+    #detail-isi {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+    #detail-isi dd {
+      margin-bottom: 0.55rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="pesan-error" role="alert"></div>
+<div id="pesan-sukses" role="status" hidden></div>
+
+<div class="container">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+      </div>
+      <div>
+        <h1>Jadwal Kegiatan Organisasi</h1>
+        <p>Kelola agenda, lokasi, penanggung jawab, dan status kegiatan</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="btn-tema" class="btn btn-secondary btn-icon" title="Ubah tema terang/gelap" aria-label="Ubah tema terang atau gelap">
+        <svg id="ikon-bulan" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg id="ikon-matahari" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button type="button" id="btn-buka-tambah" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Tambah Kegiatan
+      </button>
+    </div>
+  </header>
+
+  <section class="stats-grid" aria-label="Ringkasan kegiatan">
+    <button type="button" class="stat-card aktif" data-filter="semua">
+      <div class="stat-label"><span class="dot dot-all"></span> Total</div>
+      <div class="stat-value" id="stat-total">0</div>
+    </button>
+    <button type="button" class="stat-card" data-filter="terjadwal">
+      <div class="stat-label"><span class="dot dot-terjadwal"></span> Terjadwal</div>
+      <div class="stat-value" id="stat-terjadwal">0</div>
+    </button>
+    <button type="button" class="stat-card" data-filter="selesai">
+      <div class="stat-label"><span class="dot dot-selesai"></span> Selesai</div>
+      <div class="stat-value" id="stat-selesai">0</div>
+    </button>
+    <button type="button" class="stat-card" data-filter="dibatalkan">
+      <div class="stat-label"><span class="dot dot-dibatalkan"></span> Dibatalkan</div>
+      <div class="stat-value" id="stat-dibatalkan">0</div>
+    </button>
+  </section>
+
+  <main class="panel">
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="input-cari" class="search-input" placeholder="Cari judul, lokasi, PJ, atau catatan..." aria-label="Cari kegiatan">
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filter status">
+        <button type="button" class="pill aktif" data-filter="semua">Semua</button>
+        <button type="button" class="pill" data-filter="terjadwal">Terjadwal</button>
+        <button type="button" class="pill" data-filter="selesai">Selesai</button>
+        <button type="button" class="pill" data-filter="dibatalkan">Dibatalkan</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="tabel">
+        <thead>
+          <tr>
+            <th>Kegiatan</th>
+            <th>Tanggal &amp; Waktu</th>
+            <th>Lokasi</th>
+            <th>Penanggung Jawab</th>
+            <th>Status</th>
+            <th class="col-aksi">Aksi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer-info">
+    <span id="info-jumlah">Memuat data...</span>
+    <span>Data tersinkron lokal di <code>data/jadwal.json</code></span>
+  </footer>
+</div>
+
+<!-- Modal Tambah Kegiatan -->
+<div id="modal-tambah" class="modal-backdrop" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="judul-modal-tambah">
+    <div class="modal-header">
+      <div>
+        <h2 id="judul-modal-tambah">Tambah Kegiatan Baru</h2>
+      </div>
+      <button type="button" class="btn btn-ghost" id="t-tutup" aria-label="Tutup">&times;</button>
+    </div>
+    <form id="form-tambah" autocomplete="off">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="t-judul">Judul Kegiatan <span class="req">*</span></label>
+            <input type="text" id="t-judul" name="judul" placeholder="Contoh: Rapat Evaluasi Bulanan" required>
+          </div>
+          <div class="field">
+            <label for="t-tanggal">Tanggal <span class="req">*</span></label>
+            <input type="date" id="t-tanggal" name="tanggal" required>
+          </div>
+          <div class="field">
+            <label for="t-waktu">Waktu <span class="req">*</span></label>
+            <input type="time" id="t-waktu" name="waktu" required>
+          </div>
+          <div class="field">
+            <label for="t-status">Status</label>
+            <select id="t-status" name="status">
+              <option value="terjadwal" selected>Terjadwal</option>
+              <option value="selesai">Selesai</option>
+              <option value="dibatalkan">Dibatalkan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="t-lokasi">Lokasi</label>
+            <input type="text" id="t-lokasi" name="lokasi" placeholder="Contoh: Ruang Rapat A">
+          </div>
+          <div class="field span-2">
+            <label for="t-pj">Penanggung Jawab</label>
+            <input type="text" id="t-pj" name="penanggung_jawab" placeholder="Nama penanggung jawab">
+          </div>
+          <div class="field span-2">
+            <label for="t-catatan">Catatan</label>
+            <textarea id="t-catatan" name="catatan" placeholder="Agenda singkat atau perlengkapan yang perlu disiapkan"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="t-batal">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Kegiatan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Ubah Kegiatan -->
+<div id="modal-ubah" class="modal-backdrop" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="judul-modal-ubah">
+    <div class="modal-header">
+      <div>
+        <h2 id="judul-modal-ubah">Ubah Kegiatan</h2>
+        <small id="u-id" class="modal-sub"></small>
+      </div>
+      <button type="button" class="btn btn-ghost" id="u-tutup" aria-label="Tutup">&times;</button>
+    </div>
+    <form id="form-ubah" hidden autocomplete="off">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="u-judul">Judul Kegiatan <span class="req">*</span></label>
+            <input type="text" id="u-judul" name="judul" required>
+          </div>
+          <div class="field">
+            <label for="u-tanggal">Tanggal <span class="req">*</span></label>
+            <input type="date" id="u-tanggal" name="tanggal" required>
+          </div>
+          <div class="field">
+            <label for="u-waktu">Waktu <span class="req">*</span></label>
+            <input type="time" id="u-waktu" name="waktu" required>
+          </div>
+          <div class="field">
+            <label for="u-status">Status</label>
+            <select id="u-status" name="status">
+              <option value="terjadwal">Terjadwal</option>
+              <option value="selesai">Selesai</option>
+              <option value="dibatalkan">Dibatalkan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="u-lokasi">Lokasi</label>
+            <input type="text" id="u-lokasi" name="lokasi">
+          </div>
+          <div class="field span-2">
+            <label for="u-pj">Penanggung Jawab</label>
+            <input type="text" id="u-pj" name="penanggung_jawab">
+          </div>
+          <div class="field span-2">
+            <label for="u-catatan">Catatan</label>
+            <textarea id="u-catatan" name="catatan"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="u-batal">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Detail Kegiatan -->
+<div id="detail" class="modal-backdrop" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="judul-modal-detail">
+    <div class="modal-header">
+      <div>
+        <h2 id="judul-modal-detail">Detail Kegiatan</h2>
+      </div>
+      <button type="button" class="btn btn-ghost" id="detail-x" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal-body">
+      <dl id="detail-isi"></dl>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-danger-ghost" id="detail-hapus">Hapus</button>
+      <button type="button" class="btn btn-secondary" id="detail-ubah">Ubah</button>
+      <button type="button" class="btn btn-primary" id="detail-tutup">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var MODAL_TAMBAH = document.getElementById('modal-tambah');
+  var MODAL_UBAH = document.getElementById('modal-ubah');
+  var FORM_TAMBAH = document.getElementById('form-tambah');
+  var FORM_UBAH = document.getElementById('form-ubah');
+  var PESAN = document.getElementById('pesan-error');
+  var PESAN_SUKSES = document.getElementById('pesan-sukses');
+  var TABEL = document.getElementById('tabel').querySelector('tbody');
+  var DETAIL = document.getElementById('detail');
+  var DETAIL_ISI = document.getElementById('detail-isi');
+  var U_ID = document.getElementById('u-id');
+  var INPUT_CARI = document.getElementById('input-cari');
+  var INFO_JUMLAH = document.getElementById('info-jumlah');
+
+  var STAT_TOTAL = document.getElementById('stat-total');
+  var STAT_TERJADWAL = document.getElementById('stat-terjadwal');
+  var STAT_SELESAI = document.getElementById('stat-selesai');
+  var STAT_DIBATALKAN = document.getElementById('stat-dibatalkan');
+
+  var semuaData = [];
+  var filterStatus = 'semua';
+  var kataCari = '';
+  var id_ubah = null;
+  var kegiatanDetail = null;
+  var timerError = null;
+  var timerSukses = null;
+
+  var BULAN_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  var HARI_ID = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+  // Tema terang / gelap
+  function terapkanTema(tema) {
+    document.documentElement.setAttribute('data-theme', tema);
+    document.getElementById('ikon-bulan').hidden = (tema === 'dark');
+    document.getElementById('ikon-matahari').hidden = (tema !== 'dark');
+    try { localStorage.setItem('jadwal-tema', tema); } catch (_) {}
+  }
+
+  (function initTema() {
+    var tersimpan = null;
+    try { tersimpan = localStorage.getItem('jadwal-tema'); } catch (_) {}
+    if (tersimpan === 'dark' || tersimpan === 'light') {
+      terapkanTema(tersimpan);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      terapkanTema('dark');
+    } else {
+      terapkanTema('light');
+    }
+  })();
+
+  document.getElementById('btn-tema').addEventListener('click', function () {
+    var sekarang = document.documentElement.getAttribute('data-theme');
+    terapkanTema(sekarang === 'dark' ? 'light' : 'dark');
+  });
+
+  // Notifikasi error & sukses
+  function tampilError(pesan) {
+    if (timerError) clearTimeout(timerError);
+    PESAN.textContent = pesan;
+    PESAN.hidden = false;
+    PESAN.style.display = 'block';
+    timerError = setTimeout(sembunyiError, 6000);
+  }
+
+  function sembunyiError() {
+    if (timerError) clearTimeout(timerError);
+    PESAN.textContent = '';
+    PESAN.hidden = true;
+    PESAN.style.display = 'none';
+  }
+
+  function tampilSukses(pesan) {
+    if (timerSukses) clearTimeout(timerSukses);
+    PESAN_SUKSES.textContent = pesan;
+    PESAN_SUKSES.hidden = false;
+    timerSukses = setTimeout(function () {
+      PESAN_SUKSES.hidden = true;
+    }, 3000);
+  }
+
+  function bacaError(body) {
+    if (body && typeof body.error === 'string') return body.error;
+    return 'Terjadi kesalahan tak terduga.';
+  }
+
+  function fetchJson(url, opsi) {
+    return fetch(url, opsi).then(function (resp) {
+      return resp.json().catch(function () { return {}; }).then(function (body) {
+        return { resp: resp, body: body };
+      });
+    }).catch(function () {
+      throw new Error('Tidak dapat menghubungi server. Pastikan aplikasi masih berjalan.');
+    });
+  }
+
+  function gabungTanggal(tanggal, waktu) {
+    return tanggal + ' ' + (waktu || '00:00');
+  }
+
+  function pecahTanggal(tw) {
+    var bagian = String(tw || '').split(' ');
+    return { tanggal: bagian[0] || '', waktu: bagian[1] || '' };
+  }
+
+  function formatTanggalTampil(tw) {
+    var p = pecahTanggal(tw);
+    var parts = p.tanggal.split('-');
+    if (parts.length !== 3) return { tanggal: p.tanggal || tw, waktu: p.waktu };
+    var y = parseInt(parts[0], 10);
+    var m = parseInt(parts[1], 10) - 1;
+    var d = parseInt(parts[2], 10);
+    var dt = new Date(y, m, d);
+    if (isNaN(dt.getTime()) || m < 0 || m > 11) {
+      return { tanggal: p.tanggal, waktu: p.waktu };
+    }
+    var label = HARI_ID[dt.getDay()] + ', ' + d + ' ' + BULAN_ID[m] + ' ' + y;
+    return { tanggal: label, waktu: p.waktu };
+  }
+
+  function buatBadgeStatus(status) {
+    var span = document.createElement('span');
+    var st = String(status || 'terjadwal').toLowerCase();
+    span.className = 'badge badge-' + st;
+    var dot = document.createElement('span');
+    dot.className = 'dot dot-' + st;
+    span.appendChild(dot);
+    span.appendChild(document.createTextNode(st));
+    return span;
+  }
+
+  function perbaruiStatistik() {
+    var terj = 0, sel = 0, bat = 0;
+    semuaData.forEach(function (k) {
+      if (k.status === 'terjadwal') terj++;
+      else if (k.status === 'selesai') sel++;
+      else if (k.status === 'dibatalkan') bat++;
+    });
+    STAT_TOTAL.textContent = String(semuaData.length);
+    STAT_TERJADWAL.textContent = String(terj);
+    STAT_SELESAI.textContent = String(sel);
+    STAT_DIBATALKAN.textContent = String(bat);
+  }
+
+  function dataTersaring() {
+    var q = kataCari.trim().toLowerCase();
+    return semuaData.filter(function (k) {
+      if (filterStatus !== 'semua' && k.status !== filterStatus) return false;
+      if (!q) return true;
+      var gabung = [k.judul, k.tanggal_waktu, k.lokasi, k.penanggung_jawab, k.catatan, k.status]
+        .join(' ')
+        .toLowerCase();
+      return gabung.indexOf(q) !== -1;
+    });
+  }
+
+  function renderTabel() {
+    TABEL.textContent = '';
+    var daftar = dataTersaring();
+
+    if (semuaData.length === 0) {
+      INFO_JUMLAH.textContent = '0 kegiatan tercatat';
+    } else if (daftar.length === semuaData.length) {
+      INFO_JUMLAH.textContent = 'Menampilkan ' + daftar.length + ' kegiatan';
+    } else {
+      INFO_JUMLAH.textContent = 'Menampilkan ' + daftar.length + ' dari ' + semuaData.length + ' kegiatan';
+    }
+
+    if (daftar.length === 0) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 6;
+      var box = document.createElement('div');
+      box.className = 'kosong-box';
+      var j = document.createElement('p');
+      j.className = 'kosong-judul';
+      var s = document.createElement('p');
+      s.className = 'kosong-sub';
+      if (semuaData.length === 0) {
+        j.textContent = 'Belum ada kegiatan yang tercatat.';
+        s.textContent = 'Klik tombol "Tambah Kegiatan" di kanan atas untuk mulai mencatat jadwal.';
+      } else {
+        j.textContent = 'Tidak ada kegiatan yang cocok dengan filter.';
+        s.textContent = 'Coba ubah kata kunci pencarian atau pilih filter status "Semua".';
+      }
+      box.appendChild(j);
+      box.appendChild(s);
+      td.appendChild(box);
+      tr.appendChild(td);
+      TABEL.appendChild(tr);
+      return;
+    }
+
+    daftar.forEach(function (k) {
+      TABEL.appendChild(buatBaris(k));
+    });
+  }
+
+  function buatBaris(k) {
+    var tr = document.createElement('tr');
+    tr.className = 'baris-data';
+    tr.addEventListener('click', function (e) {
+      if (e.target.closest('button')) return;
+      tampilDetail(k);
+    });
+
+    // Judul + cuplikan catatan
+    var tdJudul = document.createElement('td');
+    tdJudul.className = 'cell-judul';
+    tdJudul.textContent = k.judul || '';
+    if (k.catatan) {
+      var sub = document.createElement('span');
+      sub.className = 'cell-catatan-preview';
+      sub.textContent = k.catatan;
+      tdJudul.appendChild(sub);
+    }
+    tr.appendChild(tdJudul);
+
+    // Tanggal & Waktu
+    var tdWaktu = document.createElement('td');
+    tdWaktu.className = 'cell-waktu';
+    var fmt = formatTanggalTampil(k.tanggal_waktu);
+    var tglEl = document.createElement('span');
+    tglEl.className = 'tgl-teks';
+    tglEl.textContent = fmt.tanggal;
+    tdWaktu.appendChild(tglEl);
+    if (fmt.waktu) {
+      var jamEl = document.createElement('span');
+      jamEl.className = 'jam-chip';
+      jamEl.textContent = fmt.waktu;
+      tdWaktu.appendChild(jamEl);
+    }
+    tr.appendChild(tdWaktu);
+
+    // Lokasi
+    var tdLokasi = document.createElement('td');
+    if (k.lokasi) {
+      tdLokasi.textContent = k.lokasi;
+    } else {
+      tdLokasi.className = 'cell-muted';
+      tdLokasi.textContent = '—';
+    }
+    tr.appendChild(tdLokasi);
+
+    // PJ
+    var tdPj = document.createElement('td');
+    if (k.penanggung_jawab) {
+      tdPj.textContent = k.penanggung_jawab;
+    } else {
+      tdPj.className = 'cell-muted';
+      tdPj.textContent = '—';
+    }
+    tr.appendChild(tdPj);
+
+    // Status
+    var tdStatus = document.createElement('td');
+    tdStatus.appendChild(buatBadgeStatus(k.status));
+    tr.appendChild(tdStatus);
+
+    // Aksi
+    var tdAksi = document.createElement('td');
+    tdAksi.className = 'col-aksi';
+    var grup = document.createElement('div');
+    grup.className = 'aksi-grup';
+
+    var bDetail = document.createElement('button');
+    bDetail.type = 'button';
+    bDetail.className = 'btn btn-ghost';
+    bDetail.textContent = 'Detail';
+    bDetail.addEventListener('click', function () { tampilDetail(k); });
+
+    var bUbah = document.createElement('button');
+    bUbah.type = 'button';
+    bUbah.className = 'btn btn-ghost';
+    bUbah.textContent = 'Ubah';
+    bUbah.addEventListener('click', function () { mulaiUbah(k); });
+
+    var bHapus = document.createElement('button');
+    bHapus.type = 'button';
+    bHapus.className = 'btn btn-danger-ghost';
+    bHapus.textContent = 'Hapus';
+    bHapus.addEventListener('click', function () { hapus(k); });
+
+    grup.appendChild(bDetail);
+    grup.appendChild(bUbah);
+    grup.appendChild(bHapus);
+    tdAksi.appendChild(grup);
+    tr.appendChild(tdAksi);
+
+    return tr;
+  }
+
+  function muat() {
+    return fetchJson('/api/kegiatan').then(function (hasil) {
+      if (!hasil.resp.ok) {
+        tampilError(bacaError(hasil.body));
+        return;
+      }
+      semuaData = Array.isArray(hasil.body) ? hasil.body : [];
+      perbaruiStatistik();
+      renderTabel();
+    });
+  }
+
+  // Filter & Pencarian
+  function setFilter(status) {
+    filterStatus = status;
+    document.querySelectorAll('[data-filter]').forEach(function (el) {
+      el.classList.toggle('aktif', el.getAttribute('data-filter') === status);
+    });
+    renderTabel();
+  }
+
+  document.querySelectorAll('[data-filter]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      setFilter(el.getAttribute('data-filter'));
+    });
+  });
+
+  INPUT_CARI.addEventListener('input', function () {
+    kataCari = INPUT_CARI.value;
+    renderTabel();
+  });
+
+  // Modal Tambah
+  function bukaTambah() {
+    sembunyiError();
+    MODAL_TAMBAH.hidden = false;
+    document.getElementById('t-judul').focus();
+  }
+
+  function tutupTambah() {
+    MODAL_TAMBAH.hidden = true;
+    sembunyiError();
+  }
+
+  document.getElementById('btn-buka-tambah').addEventListener('click', bukaTambah);
+  document.getElementById('t-tutup').addEventListener('click', tutupTambah);
+  document.getElementById('t-batal').addEventListener('click', tutupTambah);
+  MODAL_TAMBAH.addEventListener('click', function (e) {
+    if (e.target === MODAL_TAMBAH) tutupTambah();
+  });
+
+  // Modal Detail
+  function tampilDetail(k) {
+    kegiatanDetail = k;
+    DETAIL_ISI.textContent = '';
+
+    var baris = [
+      ['Judul', k.judul, false],
+      ['Status', k.status, 'badge'],
+      ['Tanggal & Waktu', k.tanggal_waktu, false],
+      ['Lokasi', k.lokasi || '—', false],
+      ['Penanggung Jawab', k.penanggung_jawab || '—', false],
+      ['Catatan', k.catatan || '—', false],
+      ['ID', k.id, 'id']
+    ];
+
+    baris.forEach(function (item) {
+      var dt = document.createElement('dt');
+      dt.textContent = item[0];
+      var dd = document.createElement('dd');
+      if (item[2] === 'badge') {
+        dd.appendChild(buatBadgeStatus(item[1]));
+      } else if (item[2] === 'id') {
+        var wrap = document.createElement('span');
+        wrap.className = 'detail-id-wrap';
+        var code = document.createElement('span');
+        code.className = 'mono-code';
+        code.textContent = item[1] || '';
+        wrap.appendChild(code);
+        if (navigator.clipboard && item[1]) {
+          var bSalin = document.createElement('button');
+          bSalin.type = 'button';
+          bSalin.className = 'btn btn-ghost';
+          bSalin.textContent = 'Salin';
+          bSalin.addEventListener('click', function () {
+            navigator.clipboard.writeText(item[1]).then(function () {
+              tampilSukses('ID disalin ke clipboard');
+            }).catch(function () {});
+          });
+          wrap.appendChild(bSalin);
+        }
+        dd.appendChild(wrap);
+      } else {
+        dd.textContent = item[1] || '';
+      }
+      DETAIL_ISI.appendChild(dt);
+      DETAIL_ISI.appendChild(dd);
+    });
+
+    DETAIL.hidden = false;
+  }
+
+  function tutupDetail() {
+    DETAIL.hidden = true;
+    kegiatanDetail = null;
+  }
+
+  document.getElementById('detail-tutup').addEventListener('click', tutupDetail);
+  document.getElementById('detail-x').addEventListener('click', tutupDetail);
+  DETAIL.addEventListener('click', function (e) {
+    if (e.target === DETAIL) tutupDetail();
+  });
+  document.getElementById('detail-ubah').addEventListener('click', function () {
+    var target = kegiatanDetail;
+    tutupDetail();
+    if (target) mulaiUbah(target);
+  });
+  document.getElementById('detail-hapus').addEventListener('click', function () {
+    var target = kegiatanDetail;
+    if (target) hapus(target, tutupDetail);
+  });
+
+  // Modal Ubah
+  function mulaiUbah(k) {
+    id_ubah = k.id;
+    U_ID.textContent = 'ID: ' + k.id;
+    var t = pecahTanggal(k.tanggal_waktu);
+    document.getElementById('u-judul').value = k.judul || '';
+    document.getElementById('u-tanggal').value = t.tanggal;
+    document.getElementById('u-waktu').value = t.waktu;
+    document.getElementById('u-status').value = k.status || 'terjadwal';
+    document.getElementById('u-lokasi').value = k.lokasi || '';
+    document.getElementById('u-pj').value = k.penanggung_jawab || '';
+    document.getElementById('u-catatan').value = k.catatan || '';
+    FORM_UBAH.hidden = false;
+    MODAL_UBAH.hidden = false;
+    sembunyiError();
+    document.getElementById('u-judul').focus();
+  }
+
+  function batalUbah() {
+    id_ubah = null;
+    FORM_UBAH.hidden = true;
+    MODAL_UBAH.hidden = true;
+    sembunyiError();
+  }
+
+  document.getElementById('u-batal').addEventListener('click', batalUbah);
+  document.getElementById('u-tutup').addEventListener('click', batalUbah);
+  MODAL_UBAH.addEventListener('click', function (e) {
+    if (e.target === MODAL_UBAH) batalUbah();
+  });
+
+  // Tutup modal dengan tombol Escape
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!MODAL_TAMBAH.hidden) tutupTambah();
+      if (!MODAL_UBAH.hidden) batalUbah();
+      if (!DETAIL.hidden) tutupDetail();
+    }
+  });
+
+  // Submit Ubah
+  FORM_UBAH.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!id_ubah) return;
+    var judul = document.getElementById('u-judul').value.trim();
+    if (!judul) {
+      tampilError('Judul tidak boleh kosong');
+      return;
+    }
+    var tanggal = document.getElementById('u-tanggal').value;
+    var waktu = document.getElementById('u-waktu').value;
+    if (!tanggal || !waktu) {
+      tampilError('Tanggal dan waktu wajib diisi');
+      return;
+    }
+    var body = {
+      judul: judul,
+      tanggal_waktu: gabungTanggal(tanggal, waktu),
+      lokasi: document.getElementById('u-lokasi').value,
+      penanggung_jawab: document.getElementById('u-pj').value,
+      catatan: document.getElementById('u-catatan').value,
+      status: document.getElementById('u-status').value
+    };
+    fetchJson('/api/kegiatan/' + encodeURIComponent(id_ubah), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (hasil) {
+      if (!hasil.resp.ok) {
+        tampilError(bacaError(hasil.body));
+        return;
+      }
+      batalUbah();
+      tampilSukses('Perubahan kegiatan disimpan');
+      return muat();
+    }).catch(function (err) { tampilError(err.message); });
+  });
+
+  // Hapus (konfirmasi confirm())
+  function hapus(k, setelahSukses) {
+    if (!confirm('Hapus kegiatan "' + k.judul + '"?')) return;
+    fetchJson('/api/kegiatan/' + encodeURIComponent(k.id), {
+      method: 'DELETE'
+    }).then(function (hasil) {
+      if (!hasil.resp.ok) {
+        tampilError(bacaError(hasil.body));
+        return;
+      }
+      sembunyiError();
+      if (typeof setelahSukses === 'function') setelahSukses();
+      tampilSukses('Kegiatan dihapus');
+      return muat();
+    }).catch(function (err) { tampilError(err.message); });
+  }
+
+  // Submit Tambah
+  FORM_TAMBAH.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var judul = document.getElementById('t-judul').value.trim();
+    if (!judul) {
+      tampilError('Judul tidak boleh kosong');
+      return;
+    }
+    var tanggal = document.getElementById('t-tanggal').value;
+    var waktu = document.getElementById('t-waktu').value;
+    if (!tanggal || !waktu) {
+      tampilError('Tanggal dan waktu wajib diisi');
+      return;
+    }
+    var body = {
+      judul: judul,
+      tanggal_waktu: gabungTanggal(tanggal, waktu),
+      lokasi: document.getElementById('t-lokasi').value,
+      penanggung_jawab: document.getElementById('t-pj').value,
+      catatan: document.getElementById('t-catatan').value,
+      status: document.getElementById('t-status').value
+    };
+    fetchJson('/api/kegiatan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (hasil) {
+      if (!hasil.resp.ok) {
+        tampilError(bacaError(hasil.body));
+        return;
+      }
+      FORM_TAMBAH.reset();
+      tutupTambah();
+      tampilSukses('Kegiatan baru ditambahkan');
+      return muat();
+    }).catch(function (err) { tampilError(err.message); });
+  });
+
+  muat().catch(function (err) { tampilError(err.message); });
+})();
+</script>
+</body>
+</html>
